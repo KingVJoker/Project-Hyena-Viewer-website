@@ -1882,3 +1882,81 @@ body.light-mode {
   background: linear-gradient(180deg, #ffffff 0%, #eef1f5 100%);
 }
 
+/* Mobile nav toggle */
+
+.mobile-nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-light);
+  font-size: 24px;
+  cursor: pointer;
+  padding: 8px;
+  line-height: 1;
+}
+
+body { overflow-x: hidden; }
+
+@media screen and (max-width: 820px) {
+  .header {
+    flex-wrap: wrap;
+  }
+
+  .header-left {
+    display: none;
+    flex: 1 1 100%;
+    flex-direction: column;
+    align-items: stretch;
+    order: 10;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .header-left.mobile-open {
+    display: flex;
+  }
+
+  .header-left a {
+    width: 100%;
+    text-align: left;
+  }
+
+  .nav-dropdown {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nav-dropdown-menu {
+    position: static;
+    border: none;
+    border-radius: 0;
+  }
+
+  .mobile-nav-toggle {
+    display: inline-flex;
+    order: 1;
+    margin-left: auto;
+  }
+
+  .settings-wrap {
+    order: 2;
+  }
+
+  .settings-panel {
+    max-width: 90vw;
+  }
+
+  .settings-label {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .hero-inner h1 { font-size: 32px; }
+  .download-title { font-size: 28px; }
+  .closing-cta-inner h2 { font-size: 22px; }
+  .page-hero-inner h1 { font-size: 28px; }
+}
+
