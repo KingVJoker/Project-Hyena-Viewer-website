@@ -71,3 +71,18 @@ if (themeToggle) {
     localStorage.setItem('hyena-theme', nowDark ? 'dark' : 'light');
   });
 }
+
+const mobileNavToggle = document.getElementById('mobile-nav-toggle');
+const headerLeftNav = document.querySelector('.header-left');
+
+if (mobileNavToggle && headerLeftNav) {
+  mobileNavToggle.addEventListener('click', function (e) {
+    e.stopPropagation();
+    headerLeftNav.classList.toggle('mobile-open');
+  });
+  document.addEventListener('click', function (e) {
+    if (!headerLeftNav.contains(e.target) && e.target !== mobileNavToggle) {
+      headerLeftNav.classList.remove('mobile-open');
+    }
+  });
+}
